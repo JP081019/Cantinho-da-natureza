@@ -1,0 +1,147 @@
+.morph-hero {
+  height: 235svh;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    #fffdf6 0%,
+    #f3efdf 60%,
+    #e6dfc7 100%
+  );
+}
+.morph-hero .stage {
+  isolation: isolate;
+}
+.morph-hero .orbit {
+  z-index: 0;
+}
+.morph-hero .shot {
+  width: clamp(52px, 7.3vmin, 83px);
+  height: auto;
+  aspect-ratio: 60/85;
+  perspective: 700px;
+  overflow: visible;
+  box-shadow: none;
+  pointer-events: auto;
+}
+.card-turn {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.23, 1);
+}
+.card-turn img,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  backface-visibility: hidden;
+  border: 1px solid #fff9;
+  box-shadow: 0 4px 12px #2f302514;
+}
+.card-back {
+  background: #354b39;
+  color: white;
+  transform: rotateY(180deg);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: clamp(8px, 1vmin, 12px);
+  line-height: 1.25;
+  padding: 5px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shot:hover .card-turn {
+    transform: rotateY(180deg);
+  }
+}
+.copy-position {
+  position: relative;
+  z-index: 1;
+  transform: translateY(var(--copy-lift, 0));
+  pointer-events: none;
+}
+.copy-position a {
+  pointer-events: auto;
+}
+.morph-hero .hero-copy {
+  width: min(47vw, 60svh, 535px);
+  margin: auto;
+}
+.morph-hero h2 {
+  font-size: clamp(32px, 5.5vmin, 66px);
+  margin: 16px 0 12px;
+}
+.morph-hero h2 em {
+  font-style: normal;
+  font-size: 1.55em;
+}
+.morph-hero .hero-copy p {
+  max-width: 34ch;
+  margin: auto;
+  text-wrap: balance;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 2.2%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #4b583e;
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  opacity: var(--cue-opacity, 1);
+  pointer-events: none;
+}
+@media (max-width: 680px) {
+  .morph-hero {
+    height: 195svh;
+  }
+  .morph-hero .shot {
+    width: clamp(35px, 10vw, 56px);
+  }
+  .morph-hero .shot:nth-child(n + 13) {
+    display: none;
+  }
+  .morph-hero .hero-copy {
+    width: 74vw;
+    padding: 0 4px;
+  }
+  .morph-hero h2 {
+    font-size: clamp(32px, 8vw, 48px);
+  }
+  .morph-hero .hero-copy p {
+    font-size: 0.89rem;
+  }
+  .morph-hero .actions {
+    margin-top: 15px;
+  }
+  .morph-hero .eyebrow {
+    letter-spacing: 0.11em;
+  }
+}
+@media (max-height: 600px) and (min-width: 681px) {
+  .morph-hero .hero-copy {
+    width: min(54vw, 480px);
+  }
+  .morph-hero .stage {
+    min-height: 520px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph-hero {
+    height: auto;
+  }
+  .scroll-cue {
+    display: none;
+  }
+}
+
+.morph-hero h2 {
+  margin-inline: auto;
+}
+.interlude-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--wine);
+  text-underline-offset: 5px;
+}

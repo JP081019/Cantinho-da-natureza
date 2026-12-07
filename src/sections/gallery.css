@@ -1,0 +1,130 @@
+.gallery-scroll .wrap {
+  max-width: 1520px;
+}
+.gallery-scroll .filters {
+  margin-bottom: clamp(24px, 4vw, 56px);
+}
+.photo-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(9px, 1.35vw, 24px);
+  padding-block: 32px;
+  view-timeline-name: --wall;
+  animation: wall-enter 0.36s ease-out;
+}
+.wall-print {
+  position: relative;
+  padding: 0;
+  align-self: start;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #314034;
+  border-radius: 3px;
+}
+.wall-print:nth-child(3n + 2) {
+  aspect-ratio: 3/4;
+}
+.wall-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.36s;
+}
+.wall-print:hover img {
+  scale: 1.025;
+}
+.wall-print i {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: #152019ab;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.wall-print:focus-visible {
+  outline-offset: 1px;
+  outline: 3px solid #f6dfaa;
+  z-index: 1;
+}
+@keyframes wall-enter {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-wall {
+      animation: wall-open linear both;
+      animation-timeline: --wall;
+      animation-range: entry 0% entry 100%;
+    }
+    .wall-print {
+      --drift: -20px;
+      animation: column-drift linear both;
+      animation-timeline: --wall;
+    }
+    .wall-print:nth-child(3n + 2) {
+      --drift: 26px;
+    }
+    .wall-print:nth-child(3n) {
+      --drift: -10px;
+    }
+  }
+}
+@keyframes wall-open {
+  from {
+    scale: 0.92;
+    clip-path: inset(0 3% round 35px);
+  }
+  to {
+    scale: 1;
+    clip-path: inset(-4px round 0);
+  }
+}
+.photo-wall {
+  transform-origin: 50% 0;
+}
+@keyframes column-drift {
+  from {
+    translate: 0 calc(-1 * var(--drift));
+  }
+  to {
+    translate: 0 var(--drift);
+  }
+}
+@media (max-width: 680px) {
+  .photo-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-block: 8px;
+  }
+  .wall-print:nth-child(n) {
+    aspect-ratio: 3/4;
+    animation: none;
+  }
+  .wall-print i {
+    width: 26px;
+    height: 26px;
+    right: 5px;
+    bottom: 5px;
+  }
+  .gallery-scroll .filters {
+    margin-bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-wall,
+  .wall-print {
+    animation: none !important;
+  }
+  .wall-print img {
+    transition: none;
+  }
+}
