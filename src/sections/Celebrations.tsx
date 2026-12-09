@@ -17,7 +17,7 @@ export function Celebrations({ openPhoto }: { openPhoto: OpenPhoto }) {
             aria-label={"Ampliar: " + photos[id].caption}
             onClick={() => openPhoto({ items, index })}
           >
-            <PhotoImage id={id} />
+            <PhotoImage sizes="(max-width: 680px) 88vw, 42vw" id={id} />
           </button>
         ))}
       </div>

@@ -63,37 +63,6 @@ export const sections = {
   },
 } satisfies Record<string, SectionCopy>;
 export type SectionId = keyof typeof sections;
-export interface Testimonial {
-  author: string;
-  quote: string;
-  source: string;
-}
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Lugar com bastante verde, um lago muito bonito e lugares bonitos para foto.",
-    author: "Cristian Zimmermann",
-    source: "Google",
-  },
-  {
-    quote:
-      "Realizamos nosso casamento no espaço no dia 01/06/2024 e tivemos uma experiência muito boa!",
-    author: "Tássyla Crepaldi dos santos",
-    source: "Google",
-  },
-  {
-    quote:
-      "Fizemos o ensaio gestante lá no cantinho da natureza e fomos super bem recebidos, sem contar que o lugar é lindo e super bem cuidado. Recomendamos.",
-    author: "Cleiton Benkendorf",
-    source: "Google",
-  },
-  {
-    quote:
-      "Propício para aniversários, casamentos e confraternizações de modo geral.",
-    author: "Robson O. Osório",
-    source: "Google",
-  },
-];
 export interface Question {
   question: string;
   answer: string;

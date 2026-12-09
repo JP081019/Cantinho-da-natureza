@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./styles/site.css";
-import { Header, Footer } from "./components/Layout";
+import { Header } from "./components/Layout";
 import { Hero } from "./sections/Hero";
 import { AboutSpace } from "./sections/AboutSpace";
 import { Celebrations } from "./sections/Celebrations";
@@ -13,6 +13,7 @@ import { Contact } from "./sections/Contact";
 import { Lightbox, type PhotoSelection } from "./components/Lightbox";
 import { useSectionReveal } from "./hooks/useSectionReveal";
 import { GalleryInterlude } from "./components/ui/scroll-morph-hero";
+import { Footer } from "./components/Footer";
 function App() {
   const [selection, setSelection] = useState<PhotoSelection | null>(null);
   useSectionReveal();

@@ -1,3 +1,4 @@
+import variants from "./photo-variants.json";
 export type Category = "space" | "event";
 export interface Photo {
   caption: string;
@@ -124,9 +125,61 @@ export const photos = {
     caption: "Leitura dos votos",
     category: "event",
   },
+  "noivos-abraco-decoracao-noturna": {
+    caption: "Abraço dos noivos sob as luzes da recepção",
+    category: "event",
+  },
+  "noivos-beijo-na-ponte": {
+    caption: "Beijo dos noivos na ponte de madeira",
+    category: "event",
+  },
+  "noivos-retrato-buque-colorido": {
+    caption: "Retrato dos noivos com buquê colorido",
+    category: "event",
+  },
+  "noivo-retrato-gazebo": {
+    caption: "Noivo encostado na estrutura do gazebo",
+    category: "event",
+  },
+  "noiva-retrato-veu-flores": {
+    caption: "Retrato da noiva de véu ao lado de flores",
+    category: "event",
+  },
+  "noivos-danca-decoracao-noturna": {
+    caption: "Dança dos noivos sob a decoração iluminada",
+    category: "event",
+  },
+  "noiva-ponte-iluminada-noite": {
+    caption: "Noiva de costas na ponte iluminada à noite",
+    category: "event",
+  },
+  "noivos-saida-cerimonia-palmeiras": {
+    caption: "Noivos entre convidados e palmeiras",
+    category: "event",
+  },
+  "noivos-arco-flores-vermelhas": {
+    caption: "Noivos sob um arco de flores vermelhas",
+    category: "event",
+  },
+  "noivos-gazebo-noite": {
+    caption: "Noivos no gazebo à noite",
+    category: "event",
+  },
+  "fotografo-registra-cerimonia": {
+    caption: "Fotógrafo registra os noivos durante a cerimônia",
+    category: "event",
+  },
+  "noivos-abraco-ponte-iluminada": {
+    caption: "Abraço dos noivos na ponte iluminada",
+    category: "event",
+  },
+  "noivos-ponte-preto-e-branco": {
+    caption: "Noivos de mãos dadas na ponte em preto e branco",
+    category: "event",
+  },
 } satisfies Record<string, Photo>;
 export type PhotoId = keyof typeof photos;
-export const photoUrl = (id: PhotoId) => "/Imagens/" + id + ".jpeg";
+export const photoUrl = (id: PhotoId) => "/images/galeria/" + id + ".jpeg";
 export const fanPhotos = [
   "espaco-lounge-lago",
   "gazebo-jardim",
@@ -181,3 +234,15 @@ export const galleryOrder: PhotoId[] = [
     (id) => id !== "noiva-carro-classico",
   ),
 ];
+
+const responsiveWidths: Partial<Record<PhotoId, number[]>> = variants;
+export function photoSrcSet(id: PhotoId) {
+  return responsiveWidths[id]
+    ?.map((width) => `/images/galeria/webp/${id}-${width}.webp ${width}w`)
+    .join(", ");
+}
+
+export function photoPreviewUrl(id: PhotoId) {
+  const width = responsiveWidths[id]?.[0];
+  return width ? `/images/galeria/webp/${id}-${width}.webp` : photoUrl(id);
+}

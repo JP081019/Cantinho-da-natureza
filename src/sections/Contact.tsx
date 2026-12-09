@@ -20,7 +20,7 @@ export function Contact() {
           </a>
         </div>
       </div>
-      <PhotoImage id="caminho-jardim" />
+      <PhotoImage sizes="(max-width: 680px) 88vw, 45vw" id="caminho-jardim" />
     </section>
   );
 }

@@ -34,6 +34,7 @@ export function AboutSpace() {
             const offset = wrapIndex(i - index + mid, fanPhotos.length) - mid;
             return (
               <PhotoImage
+                sizes="(max-width: 680px) 48vw, 26vw"
                 key={id}
                 id={id}
                 draggable={false}

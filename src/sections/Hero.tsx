@@ -108,11 +108,21 @@ export function Hero() {
       >
         <figure className="scene-frame">
           <div key={scene.main} className="scene-reveal">
-            <PhotoImage id={scene.main} loading="eager" fetchPriority="high" />
+            <PhotoImage
+              id={scene.main}
+              sizes="(max-width: 760px) 88vw, 49vw"
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
         </figure>
         <div className="scene-detail">
-          <PhotoImage key={scene.detail} id={scene.detail} alt="" />
+          <PhotoImage
+            key={scene.detail}
+            id={scene.detail}
+            sizes="15vw"
+            alt=""
+          />
         </div>
         <div className="scene-toolbar">
           <div className="scene-switch" role="group" aria-label="Escolher cena">

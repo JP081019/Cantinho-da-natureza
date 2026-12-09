@@ -17,7 +17,7 @@ export function GalleryInterlude() {
             <figure className="shot" key={id}>
               <div className="card-turn">
                 <img
-                  src={"/Imagens/inicio/" + id + ".jpeg"}
+                  src={"/images/transicao/" + id + ".jpeg"}
                   alt=""
                   loading="lazy"
                   decoding="async"

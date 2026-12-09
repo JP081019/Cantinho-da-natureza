@@ -1,11 +1,15 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import { venue } from "./src/data/venue.ts";
-export default defineConfig({
+export default defineConfig(({ command, mode }) => ({
   plugins: [
     {
       name: "venue-metadata",
       transformIndexHtml() {
         return [
+          ...(command === "serve" ||
+          loadEnv(mode, ".", "VERCEL_").VERCEL_ENV === "preview"
+            ? [{ tag: "meta", attrs: { name: "robots", content: "noindex" } }]
+            : []),
           {
             tag: "script",
             attrs: { type: "application/ld+json" },
@@ -13,6 +17,7 @@ export default defineConfig({
               "@context": "https://schema.org",
               "@type": "EventVenue",
               name: venue.name,
+              url: venue.url,
               telephone: venue.phone,
               hasMap: venue.maps,
               sameAs: [venue.instagram, venue.facebook],
@@ -31,4 +36,4 @@ export default defineConfig({
       },
     },
   ],
-});
+}));

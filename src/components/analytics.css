@@ -1,0 +1,41 @@
+.analytics-notice {
+  position: fixed;
+  z-index: 10;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1rem;
+  background: var(--paper);
+  color: var(--wine);
+  border: 1px solid var(--sand);
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 24px #30001322;
+}
+.analytics-notice p,
+#analytics-settings p {
+  margin: 0 0 1rem;
+}
+.privacy-link {
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.privacy-settings {
+  display: block;
+  margin: 0.5rem auto;
+  color: var(--wine);
+  font-size: 0.8rem;
+}
+#analytics-settings {
+  width: min(36rem, calc(100% - 2rem));
+  padding: 3.5rem 1.5rem 1.5rem;
+  background: var(--paper);
+  border: 0;
+  color: var(--wine);
+}
+#analytics-settings h2 {
+  font:
+    600 1.4rem/1.2 "DM Sans",
+    sans-serif;
+  margin: 0 0 1rem;
+}

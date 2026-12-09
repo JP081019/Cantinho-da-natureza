@@ -81,7 +81,6 @@ button {
   top: 8px;
 }
 header,
-footer,
 .bar,
 .actions,
 .controls,
@@ -98,8 +97,7 @@ header {
   justify-content: space-between;
   gap: var(--gap-large);
 }
-header nav,
-footer > div {
+header nav {
   display: flex;
   gap: clamp(14px, 2.3vw, 38px);
 }
@@ -111,8 +109,7 @@ footer > div {
   clip-path: ellipse(50% 49%);
   mix-blend-mode: multiply;
 }
-header nav a,
-footer a {
+header nav a {
   text-decoration: none;
 }
 nav a {
@@ -347,8 +344,7 @@ figcaption small {
 .mosaic button:hover img {
   transform: scale(1.035);
 }
-.dark,
-footer {
+.dark {
   background: #28362b;
   color: #fbf8ec;
 }
@@ -483,26 +479,6 @@ address {
 #contato > img {
   height: clamp(300px, 35vw, 520px);
   border-radius: 45% 45% 4px 4px;
-}
-footer {
-  padding: 26px 6vw;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-footer .brand {
-  mix-blend-mode: normal;
-}
-.credit {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.8rem;
-}
-.credit img {
-  width: 47px;
-  height: 47px;
-  object-fit: contain;
 }
 dialog {
   border: 0;
@@ -651,10 +627,6 @@ dialog .close {
   }
   .viewer {
     height: 430px;
-  }
-  footer {
-    align-items: flex-start;
-    flex-direction: column;
   }
   .filters {
     gap: 6px;

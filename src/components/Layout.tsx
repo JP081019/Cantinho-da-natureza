@@ -66,24 +66,3 @@ export function Header() {
     </>
   );
 }
-export function Footer() {
-  return (
-    <footer>
-      <a href="#inicio">
-        <Brand />
-      </a>
-      <div>
-        <a href={venue.instagram}>
-          <i className="bi bi-instagram" aria-hidden="true" /> Instagram
-        </a>
-        <a href={venue.facebook}>
-          <i className="bi bi-facebook" aria-hidden="true" /> Facebook
-        </a>
-      </div>
-      <a className="credit" href={venue.agency}>
-        <img src={venue.agencyLogo} alt="" loading="lazy" />
-        Desenvolvido por JP Creative
-      </a>
-    </footer>
-  );
-}

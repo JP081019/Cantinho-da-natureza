@@ -1,9 +1,10 @@
 import type { ImgHTMLAttributes } from "react";
-import { photos, photoUrl, type PhotoId } from "../data/photos";
+import { photos, photoUrl, photoSrcSet, type PhotoId } from "../data/photos";
 import { sections, type SectionId } from "../data/content";
 import { whatsapp } from "../data/venue";
 export function PhotoImage({
   id,
+  sizes,
   ...props
 }: { id: PhotoId } & Omit<ImgHTMLAttributes<HTMLImageElement>, "id" | "src">) {
   return (
@@ -11,6 +12,8 @@ export function PhotoImage({
       loading="lazy"
       decoding="async"
       src={photoUrl(id)}
+      srcSet={sizes ? photoSrcSet(id) : undefined}
+      sizes={sizes}
       alt={photos[id].caption}
       {...props}
     />

@@ -1,7 +1,8 @@
 export const venue = {
+  url: "https://www.cantinhodanatureza.com.br",
   name: "Cantinho da Natureza",
-  phone: "+5548991392192",
-  phoneLabel: "(48) 99139-2192",
+  phone: "+5548999524082",
+  phoneLabel: "(48) 99952-4082",
   street: "Rua Geral Braço São João, Vila Santana",
   city: "Santo Amaro da Imperatriz",
   state: "SC",
@@ -10,8 +11,8 @@ export const venue = {
   instagram: "https://www.instagram.com/cantinhodanatureza/",
   facebook: "https://www.facebook.com/p/Cantinho-da-natureza-100027880017284/",
   agency: "https://jpcreative.com.br",
-  logo: "/Logo/logo-cantinho-da-natureza.jpeg",
-  agencyLogo: "/Logo/Logotipo JP Minimalista em Fundo Escuro.png",
+  logo: "/images/identidade/logo-cantinho-da-natureza.jpeg",
+  agencyLogo: "/images/identidade/logotipo-jp-creative-fundo-escuro.png",
 } as const;
 export const whatsapp = (message: string) =>
   "https://wa.me/" +
