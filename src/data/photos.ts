@@ -1,4 +1,4 @@
-import variants from "./photo-variants.json";
+import variants from "./photo-variants.json" with { type: "json" };
 export type Category = "space" | "event";
 export interface Photo {
   caption: string;

@@ -1,4 +1,16 @@
 {
+  "altar-decorado-flores": [
+    360,
+    640,
+    960,
+    1280
+  ],
+  "caminho-jardim": [
+    360,
+    640,
+    960,
+    1280
+  ],
   "casamento-saida-noivos": [
     640,
     1200
@@ -37,6 +49,12 @@
     640,
     747
   ],
+  "gazebo-jardim": [
+    360,
+    640,
+    960,
+    1280
+  ],
   "noiva-carro-classico": [
     640,
     1280,
@@ -71,6 +89,10 @@
     640,
     747
   ],
+  "noivos-abraco": [
+    640,
+    1188
+  ],
   "noivos-abraco-decoracao-noturna": [
     640,
     747
@@ -78,10 +100,6 @@
   "noivos-abraco-ponte-iluminada": [
     640,
     747
-  ],
-  "noivos-abraco": [
-    640,
-    1188
   ],
   "noivos-arco-flores-vermelhas": [
     640,
@@ -108,15 +126,20 @@
     640,
     747
   ],
-  "noivos-gazebo-noite": [
-    640,
-    747
-  ],
   "noivos-gazebo": [
     640,
     1188
   ],
+  "noivos-gazebo-noite": [
+    640,
+    747
+  ],
   "noivos-jardim": [
+    640,
+    1280,
+    1344
+  ],
+  "noivos-ponte": [
     640,
     1280,
     1344
@@ -124,11 +147,6 @@
   "noivos-ponte-preto-e-branco": [
     640,
     747
-  ],
-  "noivos-ponte": [
-    640,
-    1280,
-    1344
   ],
   "noivos-retrato-buque-colorido": [
     640,

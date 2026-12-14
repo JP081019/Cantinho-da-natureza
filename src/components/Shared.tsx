@@ -1,5 +1,5 @@
 import type { ImgHTMLAttributes } from "react";
-import { photos, photoUrl, photoSrcSet, type PhotoId } from "../data/photos";
+import { photos, photoPreviewUrl, photoSrcSet, type PhotoId } from "../data/photos";
 import { sections, type SectionId } from "../data/content";
 import { whatsapp } from "../data/venue";
 export function PhotoImage({
@@ -11,7 +11,7 @@ export function PhotoImage({
     <img
       loading="lazy"
       decoding="async"
-      src={photoUrl(id)}
+      src={photoPreviewUrl(id)}
       srcSet={sizes ? photoSrcSet(id) : undefined}
       sizes={sizes}
       alt={photos[id].caption}
