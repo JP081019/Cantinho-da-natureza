@@ -6,7 +6,7 @@ import { venue } from "../data/venue";
 import "./analytics.css";
 
 const storageKey = "cantinho-analytics";
-const measurementId = "G-LDO76X0N8G";
+const measurementId = "G-LDQ76X0N8G";
 type Choice = "accepted" | "rejected";
 function readChoice(): Choice | null {
   try {
