@@ -70,6 +70,11 @@ function startGoogleAnalytics(allowed: () => boolean) {
 export function SiteAnalytics() {
   const [choice, setChoice] = useState(readChoice);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
+  function openSettings() {
+    setAnalyticsAllowed(choice === "accepted");
+    setSettingsOpen(true);
+  }
   const production = import.meta.env.PROD && location.origin === venue.url;
   const enabled = production && choice === "accepted";
   useEffect(() => {
@@ -108,27 +113,24 @@ export function SiteAnalytics() {
         createPortal(
           <aside
             className="analytics-notice"
-            aria-label="Preferências de privacidade"
+            aria-labelledby="analytics-notice-title"
           >
+            <h2 id="analytics-notice-title">Ei, que tal um cookie? 🍪</h2>
             <p>
-              Com sua permissão, usamos ferramentas de análise para entender as
-              visitas e os cliques nos canais de contato.
+              Não são os de chocolate, mas ajudam bastante! Usamos cookies para fazer o site funcionar direitinho, lembrar suas preferências e entender o que você mais gosta por aqui. Você decide quais quer permitir. Saiba mais na nossa{" "}
+              <button className="privacy-link" type="button" onClick={openSettings}>
+                Política de Privacidade
+              </button>.
             </p>
             <div className="actions">
               <button className="pill" onClick={() => save("accepted")}>
-                Aceitar análise
+                Aceitar e continuar
               </button>
-              <button
-                className="pill secondary"
-                onClick={() => save("rejected")}
-              >
-                Recusar
+              <button className="pill secondary" onClick={() => save("rejected")}>
+                Apenas os essenciais
               </button>
-              <button
-                className="privacy-link"
-                onClick={() => setSettingsOpen(true)}
-              >
-                Saiba mais
+              <button className="privacy-link" onClick={openSettings}>
+                Escolher cookies
               </button>
             </div>
           </aside>,
@@ -136,7 +138,7 @@ export function SiteAnalytics() {
         )}
       <button
         className="privacy-link privacy-settings"
-        onClick={() => setSettingsOpen(true)}
+        onClick={openSettings}
       >
         Privacidade e preferências
       </button>
@@ -159,12 +161,20 @@ export function SiteAnalytics() {
             de privacidade é salva neste navegador. Você pode alterá-la a
             qualquer momento.
           </p>
+          <p><strong>Cookies essenciais:</strong> sempre ativos para manter a escolha de privacidade.</p>
+          <label className="analytics-option">
+            <input type="checkbox" checked={analyticsAllowed} onChange={(event) => setAnalyticsAllowed(event.currentTarget.checked)} />
+            Permitir cookies de análise
+          </label>
           <div className="actions">
-            <button className="pill" onClick={() => save("accepted")}>
-              Aceitar análise
+            <button className="pill" onClick={() => save(analyticsAllowed ? "accepted" : "rejected")}>
+              Salvar preferências
             </button>
             <button className="pill secondary" onClick={() => save("rejected")}>
-              Recusar
+              Apenas os essenciais
+            </button>
+            <button className="privacy-link" onClick={() => setSettingsOpen(false)}>
+              Voltar
             </button>
           </div>
         </Modal>
